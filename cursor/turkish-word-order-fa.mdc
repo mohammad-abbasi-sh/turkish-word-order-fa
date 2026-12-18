@@ -1,0 +1,36 @@
+---
+description: Turkish word order for Persian speakers — check/fix learner sentences deterministically (verb-final, adjective before noun, singular after numbers, separate question particle, değil/var/yok closers, postposition after noun, question word before verb)
+globs: ["**/*.md", "**/*.txt"]
+alwaysApply: false
+---
+
+# Turkish word order (Persian-speaker traps)
+
+When writing, correcting or teaching Turkish for Persian speakers, apply
+these 12 rules. Persian and Turkish are both SOV, but the skeleton does
+not transfer: no ezafe, no prepositions, no plural after numbers, and the
+question particle closes the clause instead of opening it.
+
+1. **TWO-01 Verb-final**: Ben okula gidiyorum. (not *Ben gidiyorum okula)
+2. **TWO-02 Adjective before noun**: güzel kitap (not *kitap güzel when a verb follows; Ev büyük. as a predicate is fine)
+3. **TWO-03 Singular after number/çok**: iki kitap, çok öğrenci (not *iki kitaplar)
+4. **TWO-04 Question particle separate + harmony**: geliyor musun? (not *geliyormusun, *geliyor misin)
+5. **TWO-05 değil after predicate, never after a verb**: ev güzel değil; gitmiyor (not *gidiyor değil)
+6. **TWO-06 var/yok close the clause**: evde kitap var (not *evde var kitap)
+7. **TWO-07 Postposition after noun**: arkadaş ile, öğretmen gibi (not *ile arkadaş)
+8. **TWO-08 Question word immediately before verb**: sen ne yapıyorsun? (not *ne sen yapıyorsun; subject questions like Kim kitabı okudu? are correct)
+9. **TWO-09 bir before noun**: bir kitap aldım (not *kitap bir aldım)
+10. **TWO-10 çok/daha/en before adjective**: ev çok güzel, daha pahalı, en büyük
+11. **TWO-11 hiç + negative verb**: hiç gitmiyorum (not *hiç gidiyorum)
+12. **TWO-12 Adjective takes no -lar/-ler**: büyük evler (not *büyükler evler)
+
+For a deterministic check, run the bundled tool instead of eyeballing:
+
+```bash
+python3 skills/turkish-word-order-fa/scripts/turkish_word_order.py check "<sentence>"
+python3 skills/turkish-word-order-fa/scripts/turkish_word_order.py fix "<sentence>"
+```
+
+Explain each correction in Persian when the learner is Persian-speaking.
+A clean result means "no known word-order error", not perfect Turkish —
+case suffixes and conjugation are separate checks.
